@@ -1,2 +1,3 @@
-# rose-day-invitation-app_1
-Exported from Caffeine project: Rose Day Invitation App
+## Rose Day Invitation App
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

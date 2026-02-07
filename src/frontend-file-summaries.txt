@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that renders the RoseDayInvitation component.",
+  "frontend/src/index.css": "Global styles with rose-inspired OKLCH color tokens, romantic font imports (Great Vibes, Playfair Display, Poppins), custom animations (float-petal, gentle-float, pulse-glow, fade-in-up, pop-in, bounce-arrow), and utility classes for text/box glows.",
+  "frontend/index.html": "HTML entry point with updated title, meta description, and font preconnect links for romantic typography.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic font families (Great Vibes, Playfair Display, Poppins) mapped to custom font utilities.",
+  "frontend/src/features/rose-day/types.ts": "TypeScript types for scene state management including SceneId union type and SceneState interface.",
+  "frontend/src/features/rose-day/roseDayTheme.ts": "Centralized theme constants for consistent popup, button, and text styling across all scenes.",
+  "frontend/src/features/rose-day/RoseDayInvitation.tsx": "Top-level scene controller managing state transitions between all 5 scenes with rose-petal transition overlay coordination.",
+  "frontend/src/features/rose-day/scenes/Scene1Opening.tsx": "Scene 1 component with timed popup sequence (immediate \"Hey!\", delayed \"Roshni\") and rose-petal background.",
+  "frontend/src/features/rose-day/scenes/Scene2FirstClick.tsx": "Scene 2 component displaying Rose Day message, playful cauliflower image pop-in, rose button, and animated arrow hint.",
+  "frontend/src/features/rose-day/scenes/Scene4Apology.tsx": "Scene 4 component showing apology message with \"Theek hai ❤️ Click Here\" button.",
+  "frontend/src/features/rose-day/scenes/Scene5FinalSurprise.tsx": "Scene 5 component with final romantic message in cursive font, fresh roses image, floating petals, background music control, and footer.",
+  "frontend/src/features/rose-day/components/RosePetalBackground.tsx": "Canvas-based animated rose petal background with gentle falling/drifting motion using the rose-petal sprite asset, fixed to use proper useRef initialization with null.",
+  "frontend/src/features/rose-day/components/FloatingPetals.tsx": "Continuous floating rose petals animation layer for Scene 5 using CSS animations and the rose-petal sprite.",
+  "frontend/src/features/rose-day/components/PopupCard.tsx": "Reusable popup container component with rose-themed styling (glow, rounded corners, backdrop blur).",
+  "frontend/src/features/rose-day/components/RoseButton.tsx": "Rose-shaped interactive button component using the rose-button asset with hover/active animations and fallback emoji.",
+  "frontend/src/features/rose-day/components/ArrowPointerHint.tsx": "Animated arrow pointer with \"Click Here\" label using the arrow-pointer asset with bounce animation.",
+  "frontend/src/features/rose-day/components/RosePetalTransitionOverlay.tsx": "Full-screen rose-petal burst transition animation overlay that plays between scene changes, fixed to use proper useRef initialization with null.",
+  "frontend/src/features/rose-day/components/BackgroundMusicControl.tsx": "Music control component with mute/unmute toggle that starts playback after user gesture in Scene 5.",
+  "frontend/src/features/rose-day/components/useSafeImage.ts": "Custom hook for safe image loading with error handling and graceful fallback state management.",
+  "frontend/src/features/rose-day/components/useSafeAudio.ts": "Custom hook for safe audio loading with error handling and graceful fallback state management.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge."
+}

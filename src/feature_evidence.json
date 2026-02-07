@@ -1,0 +1,163 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-single-page-interactive-5-scene-rose-day-invitation-flow-with-state-driven-navigation-scene-1-2-3-4-5-and-no-page-reloads",
+      "featureTitle": "Implement a single-page, interactive 5-scene Rose Day invitation flow with state-driven navigation (Scene 1 → 2 → 3 → 4 → 5) and no page reloads.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/rose-day/RoseDayInvitation.tsx",
+        "frontend/src/features/rose-day/types.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-and-apply-a-cohesive-rose-inspired-visual-theme-across-the-entire-app-soft-red-pink-soft-white-palette-romantic-typography-gentle-shadows-glow-and-consistent-spacing-layout-with-smooth-transitions-and-a-cute-playful-romantic-vibe",
+      "featureTitle": "Create and apply a cohesive rose-inspired visual theme across the entire app (soft red/pink/soft white palette, romantic typography, gentle shadows/glow, and consistent spacing/layout), with smooth transitions and a cute, playful, romantic vibe.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/features/rose-day/roseDayTheme.ts",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-scene-1-opening-render-a-soft-animated-rose-petal-background-show-a-popup-with-hey-first-after-1-second-show-a-second-popup-with-the-name-roshni-in-a-large-elegant-romantic-font-under-the-name-show-a-box-shaped-button-labeled-click-here",
+      "featureTitle": "Scene 1 (Opening): Render a soft animated rose-petal background. Show a popup with “Hey!” first; after 1 second, show a second popup with the name “Roshni” in a large elegant romantic font. Under the name, show a box-shaped button labeled “Click Here”.",
+      "files": [
+        "frontend/src/features/rose-day/components/PopupCard.tsx",
+        "frontend/src/features/rose-day/components/RosePetalBackground.tsx",
+        "frontend/src/features/rose-day/scenes/Scene1Opening.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-scene-2-first-click-when-the-user-clicks-the-scene-1-click-here-button-play-a-rose-petal-transition-animation-and-then-show-a-popup-containing-the-provided-rose-day-message-after-the-message-display-a-playful-cauliflower-image-popup-appearance",
+      "featureTitle": "Scene 2 (First Click): When the user clicks the Scene 1 “Click Here” button, play a rose-petal transition animation and then show a popup containing the provided Rose Day message. After the message, display a playful cauliflower image popup/appearance.",
+      "files": [
+        "frontend/src/features/rose-day/components/RosePetalTransitionOverlay.tsx",
+        "frontend/src/features/rose-day/components/useSafeImage.ts",
+        "frontend/src/features/rose-day/scenes/Scene2FirstClick.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-scene-3-rose-button-under-the-scene-2-message-content-show-a-rose-shaped-button-display-an-animated-arrow-pointing-toward-the-rose-button-with-the-label-click-here",
+      "featureTitle": "Scene 3 (Rose Button): Under the Scene 2 message content, show a rose-shaped button. Display an animated arrow pointing toward the rose button with the label “Click Here”.",
+      "files": [
+        "frontend/src/features/rose-day/components/ArrowPointerHint.tsx",
+        "frontend/src/features/rose-day/components/RoseButton.tsx",
+        "frontend/src/features/rose-day/scenes/Scene2FirstClick.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-scene-4-apology-message-when-the-user-clicks-the-rose-shaped-button-play-a-soft-rose-transition-and-then-show-a-new-popup-with-the-provided-apology-text-under-it-show-a-box-button-labeled-theek-hai-click-here",
+      "featureTitle": "Scene 4 (Apology Message): When the user clicks the rose-shaped button, play a soft rose transition and then show a new popup with the provided apology text. Under it, show a box button labeled “Theek hai ❤️ Click Here”.",
+      "files": [
+        "frontend/src/features/rose-day/RoseDayInvitation.tsx",
+        "frontend/src/features/rose-day/scenes/Scene4Apology.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-scene-5-final-surprise-when-the-user-clicks-theek-hai-click-here-play-a-romantic-rose-petal-transition-and-then-show-the-final-message-in-a-beautiful-cursive-style-font-along-with-a-fresh-red-roses-image-enable-continuous-floating-rose-petals-animation-and-start-soft-background-music-respecting-browser-autoplay-restrictions-by-starting-audio-only-after-a-user-gesture",
+      "featureTitle": "Scene 5 (Final Surprise): When the user clicks “Theek hai ❤️ Click Here”, play a romantic rose-petal transition and then show the final message in a beautiful cursive-style font along with a fresh red roses image. Enable continuous floating rose petals animation and start soft background music (respecting browser autoplay restrictions by starting audio only after a user gesture).",
+      "files": [
+        "frontend/src/features/rose-day/RoseDayInvitation.tsx",
+        "frontend/src/features/rose-day/components/BackgroundMusicControl.tsx",
+        "frontend/src/features/rose-day/components/FloatingPetals.tsx",
+        "frontend/src/features/rose-day/scenes/Scene5FinalSurprise.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-static-assets-to-the-frontend-and-render-them-locally-no-backend-image-audio-routing-cauliflower-image-fresh-red-roses-image-rose-petal-sprite-texture-s-for-background-floating-effects-rose-shaped-button-graphic-or-equivalent-vector-and-an-animated-arrow-graphic-or-equivalent-store-generated-images-under-frontend-public-assets-generated-and-reference-them-from-the-ui",
+      "featureTitle": "Add required static assets to the frontend and render them locally (no backend image/audio routing): cauliflower image, fresh red roses image, rose petal sprite/texture(s) for background/floating effects, rose-shaped button graphic (or equivalent vector), and an animated arrow graphic (or equivalent). Store generated images under frontend/public/assets/generated and reference them from the UI.",
+      "files": [
+        "frontend/src/features/rose-day/components/useSafeAudio.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

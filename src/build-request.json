@@ -1,0 +1,178 @@
+{
+  "kind": "build_request",
+  "title": "Interactive Rose Day invitation (5-scene romantic rose-themed experience)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a single-page, interactive 5-scene Rose Day invitation flow with state-driven navigation (Scene 1 → 2 → 3 → 4 → 5) and no page reloads.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an interactive Rose Day invitation app with a romantic rose-themed UI (soft red, pink, rose petals, smooth transitions, gentle animations)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app starts on Scene 1 on initial load.",
+        "User progression through scenes matches the specified click actions.",
+        "No full-page reloads are used to change scenes."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create and apply a cohesive rose-inspired visual theme across the entire app (soft red/pink/soft white palette, romantic typography, gentle shadows/glow, and consistent spacing/layout), with smooth transitions and a cute, playful, romantic vibe.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Theme & Style\n\nEntire app theme should be rose-inspired\n\nColors: red, pink, soft white\n\nRomantic fonts\n\nSmooth animations and transitions\n\nCute, playful, and romantic vibe"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All scenes share a consistent rose-themed look and feel (colors, typography, component styling).",
+        "Animations feel smooth (no jarring flashes) and match the romantic theme."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Scene 1 (Opening): Render a soft animated rose-petal background. Show a popup with “Hey!” first; after 1 second, show a second popup with the name “Roshni” in a large elegant romantic font. Under the name, show a box-shaped button labeled “Click Here”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Scene 1 – Opening\n\nA soft rose-petal background animation.\n\nA popup appears with the text “Hey!”\n\nAfter 1 second, another popup appears with the name “Roshni” in large, elegant romantic font.\n\nBelow the name, a box-shaped button with text: “Click Here”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An animated rose-petal background is visible in Scene 1.",
+        "A popup showing “Hey!” appears immediately.",
+        "A second popup showing “Roshni” appears 1 second after “Hey!”.",
+        "A box-styled “Click Here” button is visible below “Roshni”."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Scene 2 (First Click): When the user clicks the Scene 1 “Click Here” button, play a rose-petal transition animation and then show a popup containing the provided Rose Day message. After the message, display a playful cauliflower image popup/appearance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Scene 2 – First Click\n\nWhen she clicks “Click Here”, a rose-petal transition animation plays.\n\nA popup appears with this text:\n\n“Happy Rose Day 🌹\nWaise tumhe rose dena tha,\npar mummy ne gobi manga li thi,\ntoh galti se mix ho gaya 😅”\n\nAfter the text, an image of a cauliflower (gobi) pops up playfully."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking Scene 1 “Click Here” triggers a rose-petal transition before Scene 2 content appears.",
+        "Scene 2 shows a popup with the exact message text provided in the specification (including emojis and line breaks).",
+        "After the message is shown, a cauliflower image appears with a playful pop-in animation."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Scene 3 (Rose Button): Under the Scene 2 message content, show a rose-shaped button. Display an animated arrow pointing toward the rose button with the label “Click Here”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Scene 3 – Rose Button\n\nBelow the text, show a rose-shaped button.\n\nAn animated arrow points toward the rose with text: “Click Here”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A rose-shaped button is visible below the Scene 2 message area.",
+        "An arrow animation points toward the rose-shaped button.",
+        "The arrow label reads “Click Here”."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Scene 4 (Apology Message): When the user clicks the rose-shaped button, play a soft rose transition and then show a new popup with the provided apology text. Under it, show a box button labeled “Theek hai ❤️ Click Here”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Scene 4 – Apology Message\n\nWhen she clicks the rose:\n\nA soft rose transition happens.\n\nA new popup appears with the text:\n\n“Sorry yaar, bura toh nahi laga na?”\n\nBelow this text, show a box button with:\n\n“Theek hai ❤️ Click Here”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking the rose button triggers a soft rose transition before Scene 4 content appears.",
+        "Scene 4 shows the exact apology text provided in the specification.",
+        "A box-style button labeled “Theek hai ❤️ Click Here” is displayed below the apology text."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Scene 5 (Final Surprise): When the user clicks “Theek hai ❤️ Click Here”, play a romantic rose-petal transition and then show the final message in a beautiful cursive-style font along with a fresh red roses image. Enable continuous floating rose petals animation and start soft background music (respecting browser autoplay restrictions by starting audio only after a user gesture).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Scene 5 – Final Surprise\n\nOn clicking the button:\n\nA romantic rose-petal transition occurs.\n\nFinal message appears in beautiful cursive font:\n\n“Meri life ke sabse khubsurat gulab ko,\nHappy Rose Day 🌹❤️”\n\nAn image of fresh red roses pops up.\n\nSoft background music and floating rose petals animation."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking the Scene 4 button triggers a romantic rose-petal transition before Scene 5 content appears.",
+        "Scene 5 displays the exact final message text provided in the specification (including emojis and line breaks) using a cursive-style font treatment.",
+        "A fresh red roses image appears with a pleasant pop-in/fade-in animation.",
+        "Floating rose petals animation is visible during Scene 5.",
+        "Background music plays in Scene 5 after the user’s click (no attempt to autoplay before user interaction).",
+        "Provide a visible music control (mute/unmute or play/pause) so users can stop the audio."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add required static assets to the frontend and render them locally (no backend image/audio routing): cauliflower image, fresh red roses image, rose petal sprite/texture(s) for background/floating effects, rose-shaped button graphic (or equivalent vector), and an animated arrow graphic (or equivalent). Store generated images under frontend/public/assets/generated and reference them from the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "After the text, an image of a cauliflower (gobi) pops up playfully.",
+          "An image of fresh red roses pops up.",
+          "A soft rose-petal background animation.",
+          "floating rose petals animation."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All custom images are stored under frontend/public/assets/generated and load correctly in the UI.",
+        "No backend canister calls are used to fetch images or audio.",
+        "Missing assets fail gracefully with a clear fallback (e.g., hidden image area rather than broken layout)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (Shadcn components must be composed, not modified).",
+    "Do not edit the immutable hook/bootstrap files listed in SYSTEM_CONTEXT (e.g., frontend/src/main.tsx and Internet Identity hooks).",
+    "Backend must remain single-actor if any backend changes are introduced; however, this feature should be implementable fully on the frontend."
+  ],
+  "nonGoals": [
+    "Internet Identity authentication.",
+    "Persisting user progress or analytics.",
+    "Multiplayer/real-time features.",
+    "Integration with external APIs or third-party services."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Playful cauliflower image on a clean/light background (cauliflower-pop.dim_1024x1024.png)",
+      "Fresh red roses bouquet photo-style image (fresh-red-roses.dim_1400x900.png)",
+      "Rose petal particle sprite sheet or single-petal sprite with transparency (rose-petal-sprite.dim_512x512.png)",
+      "Rose-shaped button graphic with soft shading (rose-button.dim_512x512.png)",
+      "Curved/hand-drawn arrow graphic with transparency (arrow-pointer.dim_512x512.png)"
+    ],
+    "edits": []
+  }
+}

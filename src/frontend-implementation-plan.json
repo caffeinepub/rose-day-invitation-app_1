@@ -1,0 +1,238 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Interactive 5-scene Rose Day invitation (single-page romantic experience)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-page 5-scene flow with state-driven navigation and no page reloads.",
+      "acceptanceCriteria": [
+        "The app starts on Scene 1 on initial load.",
+        "User progression through scenes matches the specified click actions.",
+        "No full-page reloads are used to change scenes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page scene state machine (Scene 1→5) and wire all scenes into one React tree with state-driven progression (no router navigation/reloads)."
+        },
+        {
+          "path": "frontend/src/features/rose-day/types.ts",
+          "operation": "create",
+          "description": "Add shared scene/state types (e.g., SceneId, transition states) to keep scene navigation explicit and deterministic."
+        },
+        {
+          "path": "frontend/src/features/rose-day/RoseDayInvitation.tsx",
+          "operation": "create",
+          "description": "Implement the top-level invitation container composed by App, responsible for current scene rendering and coordinating scene transitions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a cohesive rose-inspired theme (colors/typography/shadows/spacing) with smooth romantic transitions across all scenes.",
+      "acceptanceCriteria": [
+        "All scenes share a consistent rose-themed look and feel (colors, typography, component styling).",
+        "Animations feel smooth (no jarring flashes) and match the romantic theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global rose-inspired theme tokens (CSS variables), base typography, and shared animation keyframes/transitions used across all scenes; ensure it matches the soft red/pink/soft white palette and romantic vibe."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update document metadata and include romantic typography font loading (e.g., cursive + serif) used by the app theme."
+        },
+        {
+          "path": "frontend/src/features/rose-day/roseDayTheme.ts",
+          "operation": "create",
+          "description": "Add a small theme helper (className constants / reusable style mappings) to keep spacing, glow/shadow, and text styles consistent across scenes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Scene 1 with animated rose-petal background, immediate “Hey!” popup, delayed “Roshni” popup (1s), and a box “Click Here” button.",
+      "acceptanceCriteria": [
+        "An animated rose-petal background is visible in Scene 1.",
+        "A popup showing “Hey!” appears immediately.",
+        "A second popup showing “Roshni” appears 1 second after “Hey!”.",
+        "A box-styled “Click Here” button is visible below “Roshni”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/rose-day/scenes/Scene1Opening.tsx",
+          "operation": "create",
+          "description": "Create Scene 1 UI with timed popup sequencing (immediate “Hey!”, then “Roshni” after 1s) and a box-styled “Click Here” action that advances to Scene 2."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/RosePetalBackground.tsx",
+          "operation": "create",
+          "description": "Create a reusable animated rose-petal background component using the local sprite texture at frontend/public/assets/generated/rose-petal-sprite.dim_512x512.png (with graceful fallback if asset fails to load)."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/PopupCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable rose-themed popup container (rounded corners, soft glow/shadow, smooth entrance/exit animations) used by Scene 1 and later scenes; if using shadcn-ui primitives, compose them without editing files under frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement Scene 2 transition from Scene 1 click, show the specified Rose Day message, then pop in a playful cauliflower image.",
+      "acceptanceCriteria": [
+        "Clicking Scene 1 “Click Here” triggers a rose-petal transition before Scene 2 content appears.",
+        "Scene 2 shows a popup with the exact message text provided in the specification (including emojis and line breaks).",
+        "After the message is shown, a cauliflower image appears with a playful pop-in animation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/rose-day/scenes/Scene2FirstClick.tsx",
+          "operation": "create",
+          "description": "Create Scene 2 content: show the exact multiline message text (including emojis) and then reveal the cauliflower image with a playful pop-in animation using frontend/public/assets/generated/cauliflower-pop.dim_1024x1024.png (graceful fallback if missing)."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/RosePetalTransitionOverlay.tsx",
+          "operation": "create",
+          "description": "Create a reusable full-screen rose-petal transition overlay animation (fade/slide/petal sweep) that plays between scenes before new content appears; driven by the parent scene controller."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/useSafeImage.ts",
+          "operation": "create",
+          "description": "Add a small hook to preload images and expose a safe loaded/error state so missing assets hide the image area (avoids broken layout) per graceful-fallback requirement."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a rose-shaped button under the Scene 2 message plus an animated arrow pointing to it labeled “Click Here”.",
+      "acceptanceCriteria": [
+        "A rose-shaped button is visible below the Scene 2 message area.",
+        "An arrow animation points toward the rose-shaped button.",
+        "The arrow label reads “Click Here”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/rose-day/components/RoseButton.tsx",
+          "operation": "create",
+          "description": "Create a rose-shaped button component using the local graphic frontend/public/assets/generated/rose-button.dim_512x512.png; ensure it is accessible (keyboard focus/activate) and styled to match theme, with graceful fallback if the image fails to load."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/ArrowPointerHint.tsx",
+          "operation": "create",
+          "description": "Create an animated arrow hint component that points toward the rose button and includes the label “Click Here”, using frontend/public/assets/generated/arrow-pointer.dim_512x512.png; animate gently (bounce/float) in a romantic playful style."
+        },
+        {
+          "path": "frontend/src/features/rose-day/scenes/Scene2FirstClick.tsx",
+          "operation": "modify",
+          "description": "Wire the RoseButton and ArrowPointerHint below the message content and connect the rose button click to advance into Scene 4 (via the scene controller), keeping the arrow label exactly “Click Here”. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "On rose button click, play a soft transition then show apology popup and a box button labeled “Theek hai ❤️ Click Here”.",
+      "acceptanceCriteria": [
+        "Clicking the rose button triggers a soft rose transition before Scene 4 content appears.",
+        "Scene 4 shows the exact apology text provided in the specification.",
+        "A box-style button labeled “Theek hai ❤️ Click Here” is displayed below the apology text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/rose-day/scenes/Scene4Apology.tsx",
+          "operation": "create",
+          "description": "Create Scene 4 popup with exact apology text and a box-styled primary action button labeled “Theek hai ❤️ Click Here” that advances to Scene 5."
+        },
+        {
+          "path": "frontend/src/features/rose-day/RoseDayInvitation.tsx",
+          "operation": "modify",
+          "description": "Ensure rose button click triggers a soft rose transition (using RosePetalTransitionOverlay) before Scene 4 renders; coordinate transition timing so content appears only after animation completes. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "On Scene 4 button click, play a romantic transition then show final cursive message, roses image, continuous floating petals, and user-gesture-started background music with visible controls.",
+      "acceptanceCriteria": [
+        "Clicking the Scene 4 button triggers a romantic rose-petal transition before Scene 5 content appears.",
+        "Scene 5 displays the exact final message text provided in the specification (including emojis and line breaks) using a cursive-style font treatment.",
+        "A fresh red roses image appears with a pleasant pop-in/fade-in animation.",
+        "Floating rose petals animation is visible during Scene 5.",
+        "Background music plays in Scene 5 after the user’s click (no attempt to autoplay before user interaction).",
+        "Provide a visible music control (mute/unmute or play/pause) so users can stop the audio."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/rose-day/scenes/Scene5FinalSurprise.tsx",
+          "operation": "create",
+          "description": "Create Scene 5 UI: render the exact final message with cursive typography, show the fresh roses image with pop/fade animation using frontend/public/assets/generated/fresh-red-roses.dim_1400x900.png, and enable continuous floating petals animation for the scene."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/FloatingPetals.tsx",
+          "operation": "create",
+          "description": "Create a floating rose petals animation layer for Scene 5 using frontend/public/assets/generated/rose-petal-sprite.dim_512x512.png; keep it subtle and continuous with performance-friendly rendering and graceful fallback if the asset fails to load."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/BackgroundMusicControl.tsx",
+          "operation": "create",
+          "description": "Add a music controller component (play/pause or mute/unmute UI) that starts audio only after the Scene 4 user click (gesture), then keeps playback state in Scene 5; use a local audio asset and never attempt autoplay before user interaction."
+        },
+        {
+          "path": "frontend/src/features/rose-day/RoseDayInvitation.tsx",
+          "operation": "modify",
+          "description": "Coordinate the Scene 4→5 transition timing and pass a user-gesture signal into Scene 5 so music starts only after the click, while still allowing user control to stop audio. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add required static image assets under frontend/public/assets/generated and reference them locally (no backend), with graceful fallback for missing assets.",
+      "acceptanceCriteria": [
+        "All custom images are stored under frontend/public/assets/generated and load correctly in the UI.",
+        "No backend canister calls are used to fetch images or audio.",
+        "Missing assets fail gracefully with a clear fallback (e.g., hidden image area rather than broken layout)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/cauliflower-pop.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated cauliflower image asset for Scene 2 and ensure the UI references it locally."
+        },
+        {
+          "path": "frontend/public/assets/generated/fresh-red-roses.dim_1400x900.png",
+          "operation": "create",
+          "description": "Add the generated fresh red roses image asset for Scene 5 and ensure the UI references it locally."
+        },
+        {
+          "path": "frontend/public/assets/generated/rose-petal-sprite.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated rose petal sprite/texture asset for background and floating petal effects and ensure the UI references it locally."
+        },
+        {
+          "path": "frontend/public/assets/generated/rose-button.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated rose-shaped button graphic asset and ensure the UI references it locally."
+        },
+        {
+          "path": "frontend/public/assets/generated/arrow-pointer.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated arrow pointer graphic asset and ensure the UI references it locally."
+        },
+        {
+          "path": "frontend/public/assets/generated/soft-background-music.mp3",
+          "operation": "create",
+          "description": "Add a local soft romantic background music file for Scene 5 playback; ensure it is referenced as a static public asset and not fetched via backend calls."
+        },
+        {
+          "path": "frontend/src/features/rose-day/components/useSafeAudio.ts",
+          "operation": "create",
+          "description": "Add a small hook to safely load/play audio with error handling and a clear fallback (disable/hide control if the audio fails to load), ensuring no broken UI when assets are missing."
+        }
+      ]
+    }
+  ]
+}
